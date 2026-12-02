@@ -1,0 +1,26 @@
+# Original published ASP.NET application (preserved locally)
+/*.dll
+/*.exe
+/*.pdb
+/*.deps.json
+/*.runtimeconfig.json
+/appsettings*.json
+/web.config
+/wwwroot/lib/
+/wwwroot/js/life2layer.js
+/wwwroot/js/life3layer.js
+/wwwroot/js/life3layer-feedback.js
+/wwwroot/js/site.js
+/wwwroot/css/site.css
+/wwwroot/favicon.ico
+
+# Generated files and local tools
+/dist/
+/node_modules/
+/.codex/
+/.agents/
+/.aws/
+/.preview/
+*.log
+.DS_Store
+Thumbs.db

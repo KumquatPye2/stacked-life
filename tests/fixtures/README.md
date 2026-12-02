@@ -1,0 +1,3 @@
+These nine fixtures were captured by extracting and executing `initGrid()` and `step()` from the original published `life2layer.js`, `life3layer.js`, and `life3layer-feedback.js`. Those original files remain in the local project but are ignored by Git. The SHA-256 hash of each original script is recorded in `legacy.json`.
+
+Each fixture has a deterministic initial grid and six expected generations, using the original default rules, a broader custom rule, or zero-neighbor births. Grids are serialized as rows (`y`, then `x`), transposed from the original scripts' `[x][y]` storage. No new engine calculations were used to generate the expected states.

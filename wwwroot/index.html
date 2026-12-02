@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Conway's Game of Life across any number of interacting layers. Change the rules, experiment with feedback, and watch patterns emerge.">
+  <meta name="theme-color" content="#10181c">
+  <title>Stacked Life · A cellular playground</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/life.css">
+  <script defer src="./js/three.min.js"></script>
+  <script defer src="./js/engine.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="Stacked Life home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>STACKED LIFE</a>
+    <span class="masthead-note">A cellular playground</span>
+    <a class="source-link" href="https://github.com/KumquatPye2/stacked-life">View source</a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div><p class="eyebrow">CONWAY, WITH ANOTHER DIMENSION</p><h1 id="title">Small rules.<br><span>Unexpected worlds.</span></h1></div>
+      <p class="intro-copy">One grid becomes a stack. Each layer influences the next. Choose your rules, set life in motion, and see what emerges.</p>
+    </section>
+    <section class="playground" aria-label="Life simulator">
+      <aside class="controls" aria-label="Simulation controls">
+        <div class="panel-title"><h2>Your experiment</h2><span id="state-label" class="state-label">Running</span></div>
+        <label for="preset">Starting point</label>
+        <select id="preset">
+          <option value="three">Three layers</option>
+          <option value="two">Two layers</option>
+          <option value="feedback">Three layers + feedback</option>
+          <option value="conway">Classic Conway · one layer</option>
+          <option value="custom" disabled>Custom stack</option>
+        </select>
+        <form id="stack-form">
+          <div class="pair">
+            <div><label for="layers">Layers</label><input id="layers" type="number" value="3" min="1" step="1" required></div>
+            <div><label for="size">Grid per layer</label><select id="size"><option value="40">40 × 40</option><option value="60">60 × 60</option><option value="100" selected>100 × 100</option></select></div>
+          </div>
+          <label class="check"><input id="feedback" type="checkbox">Feed the top layer back to the bottom</label>
+          <button type="submit" class="subtle full">Build stack</button>
+          <p class="hint">Any positive layer count. Larger stacks need more memory and time. Building a stack restores its default rules.</p>
+        </form>
+        <div class="divider"></div>
+        <label for="seed">Seed pattern</label>
+        <select id="seed"><option value="pentomino">R-pentomino</option><option value="glider">Glider</option><option value="blinker">Blinker</option><option value="random">Random field</option></select>
+        <div class="transport"><button id="pause" class="primary" type="button" aria-keyshortcuts="Space">Pause</button><button id="step" type="button" title="Pause and advance one generation (N)" aria-keyshortcuts="N">Step</button><button id="reset" type="button" title="Restart with the selected seed (R)" aria-keyshortcuts="R">Reseed</button></div>
+        <label class="speed-label" for="speed">Speed <output id="speed-value" for="speed">5 generations / sec</output></label>
+        <input id="speed" type="range" min="1" max="20" value="5">
+        <div class="divider"></div>
+        <div class="panel-title"><h2>Layer rules</h2><span class="muted" id="layer-total">3 layers</span></div>
+        <p class="hint">Alive cells survive within the range. Empty cells are born at the exact count. Changes apply on restart.</p>
+        <form id="rules-form"><div id="rules"></div><button class="subtle full" type="submit">Apply rules &amp; restart</button></form>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </aside>
+      <div class="simulation">
+        <div class="view-toolbar"><div class="view-switch" role="group" aria-label="View"><button id="view-3d" class="selected" type="button" aria-pressed="true">Stack view</button><button id="view-2d" type="button" aria-pressed="false">Layer view</button></div><button id="home-view" class="text-button" type="button">Reset view</button></div>
+        <div id="viewport" class="viewport" role="img" aria-label="Three-dimensional view of the live cells in each layer"><canvas id="canvas"></canvas><p id="empty-message" class="empty-message" hidden>No living cells. Try a new seed or different rules.</p></div>
+        <div id="flat-view" class="flat-view" hidden aria-label="Individual layer grids"></div>
+        <div class="view-footer"><span id="view-help">Drag to orbit · Scroll to zoom</span><label class="check"><input id="rotate" type="checkbox">Auto orbit</label></div>
+        <div class="metrics"><div><span class="metric-label">GENERATION</span><strong id="generation">0</strong></div><div><span class="metric-label">LIVING CELLS</span><strong id="population">15</strong></div><div><span class="metric-label">TOPOLOGY</span><strong id="topology" class="metric-text">3 layers · forward</strong></div></div>
+      </div>
+    </section>
+    <section class="notes" aria-labelledby="how-title">
+      <div><p class="eyebrow">THE IDEA</p><h2 id="how-title">Life, layer by layer.</h2></div>
+      <div><h3>Eight neighbors. Then some.</h3><p>The bottom layer starts with Conway's familiar rules. Higher layers count their own eight neighbors, plus the eight neighbors and center cell in every layer below them. Every layer advances at the same time.</p></div>
+      <div><h3>Close the loop.</h3><p>Turn on feedback to add the top layer's neighbors and center cell to the bottom layer's count. With one layer, feedback has no effect. The outer border stays empty.</p></div>
+    </section>
+    <footer class="footer"><span>Built for curiosity. Run entirely in your browser.</span><span><kbd>Space</kbd> pause <kbd>N</kbd> step <kbd>R</kbd> reseed</span></footer>
+  </main>
+  <noscript><p class="noscript">JavaScript is needed to run this simulation. Enable it and reload this page.</p></noscript>
+</body>
+</html>

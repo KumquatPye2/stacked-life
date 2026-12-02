@@ -1,0 +1,13 @@
+{
+  "name": "stacked-life",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A configurable multilayer Game of Life, ready for GitHub Pages.",
+  "scripts": {
+    "start": "node scripts/serve.cjs",
+    "test": "node --test",
+    "build": "node scripts/build.cjs",
+    "check": "node --check wwwroot/js/engine.js && node --check wwwroot/js/app.js && node --test && node scripts/build.cjs"
+  },
+  "engines": { "node": ">=22" }
+}
