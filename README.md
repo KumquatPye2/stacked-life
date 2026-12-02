@@ -2,6 +2,8 @@
 
 A browser-based, multilayer Game of Life. Choose **any positive number of layers**, edit each layer's rules, and explore the stack in 3D or as individual grids. There is no fixed layer limit in the engine or UI; usable stack sizes depend on your device's memory and speed.
 
+[Run Stacked Life](https://kumquatpye2.github.io/stacked-life/) · [GitHub repository](https://github.com/KumquatPye2/stacked-life)
+
 This project replaces the ASP.NET hosting requirement of the original Life application with a static website. The original two-layer, three-layer, and three-layer feedback configurations are presets. The original published binaries and scripts remain on disk but are excluded from Git and the deployment.
 
 ## Run locally
